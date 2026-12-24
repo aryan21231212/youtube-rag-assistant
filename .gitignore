@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+
+# Vector stores & local data
+vector_store/
+backend/vector_store/
+*.faiss
+*.pkl
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.log
+
+# Build / Packaging
+*.zip
+*.crx
+*.pem
+dist/
+build/

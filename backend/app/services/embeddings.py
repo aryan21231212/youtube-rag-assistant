@@ -1,4 +1,5 @@
 
+from functools import lru_cache
 from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_huggingface import HuggingFaceEmbeddings
@@ -144,6 +145,7 @@ def create_chunks(documents):
     return chunks
 
 
+@lru_cache(maxsize=1)
 def get_embedding_model():
 
     embeddings = HuggingFaceEmbeddings(
