@@ -1,5 +1,11 @@
 from fastapi import FastAPI
 from app.services.llm import llm
+from fastapi import HTTPException
+from app.services.transcript import (
+    extract_video_id,
+    get_transcript,
+    get_translated_transcript
+)
 
 app = FastAPI(
     title="YouTube RAG Assistant",
@@ -32,3 +38,36 @@ def test_groq():
     return {
         "response": response.content
     }
+
+
+
+@app.get("/transcript")
+def fetch_transcript(url: str):
+
+    try:
+        video_id = extract_video_id(url)
+        return get_transcript(video_id)
+
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+    except Exception as e:
+        raise HTTPException(status_code=502, detail="Unable to retrieve YouTube transcript. Please try again.")
+
+
+@app.get("/transcript/translate")
+def fetch_translated_transcript(url: str, language: str = "hi"):
+
+    try:
+        video_id = extract_video_id(url)
+
+        return get_translated_transcript(
+            video_id,
+            language
+        )
+
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+    except Exception as e:
+        raise HTTPException(status_code=502, detail="Unable to retrieve or translate YouTube transcript. Please try again.")
